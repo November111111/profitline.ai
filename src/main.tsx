@@ -5,7 +5,9 @@ import {
   CalendarDays,
   Check,
   CircleDollarSign,
+  ArrowUp,
   MessageSquareText,
+  Menu,
   Network,
   Pause,
   Play,
@@ -15,12 +17,13 @@ import {
   Target,
   MousePointer2,
   Volume2,
+  X,
 } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./styles.css";
 import audioDemo from "./assets/audio_23-41.mp4";
-import profitlineLogo from "./assets/profitline-logo-transparent.png";
+import profitlineLogo from "./assets/profitline-portal-logo.svg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -71,7 +74,20 @@ function useScrollProgress() {
 
 function Header() {
   const progress = useScrollProgress();
-  const links = ["Demo"];
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const links = [
+    { label: "Home", href: "#top" },
+    { label: "AI", href: "#ai" },
+    { label: "Systems", href: "#authority" },
+    { label: "Growth", href: "#ads" },
+    { label: "Demo", href: "#demo" },
+  ];
+
+  const closeMenu = () => setIsMenuOpen(false);
+  const scrollToTop = () => {
+    closeMenu();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <>
@@ -84,44 +100,123 @@ function Header() {
           style={{ animationDelay: "0ms" }}
         >
           <img src={profitlineLogo} alt="ProfitLine AI" />
+          <span className="brand-name">ProfitLine AI</span>
         </a>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {links.map((link, index) => (
             <a
-              key={link}
+              key={link.href}
               className="animate-blur-fade-up"
-              href={link === "Demo" ? DEMO_FORM_URL : `#${link.toLowerCase().replace(" ", "-")}`}
-              target={link === "Demo" ? "_blank" : undefined}
-              rel={link === "Demo" ? "noreferrer" : undefined}
+              href={link.href}
               style={{ animationDelay: `${100 + index * 50}ms` }}
             >
-              {link}
+              {link.label}
             </a>
           ))}
         </nav>
+        <button
+          className="menu-button"
+          type="button"
+          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setIsMenuOpen((open) => !open)}
+        >
+          <Menu className={`menu-icon menu-open-icon${isMenuOpen ? " hidden" : ""}`} size={22} />
+          <X className={`menu-icon menu-close-icon${isMenuOpen ? " visible" : ""}`} size={22} />
+        </button>
       </header>
+      <nav id="mobile-menu" className={`mobile-menu${isMenuOpen ? " open" : ""}`} aria-label="Mobile navigation">
+        {links.map((link, index) => (
+          <a
+            key={link.href}
+            href={link.href}
+            onClick={closeMenu}
+            style={{ transitionDelay: isMenuOpen ? `${index * 45}ms` : "0ms" }}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <button className="scroll-top-button" type="button" aria-label="Scroll to top" onClick={scrollToTop}>
+        <ArrowUp size={22} />
+      </button>
     </>
   );
 }
 
+function useHeroVideoAutoplay() {
+  const videoRef = React.useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.controls = false;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.setAttribute("disablepictureinpicture", "");
+    video.setAttribute("controlslist", "nodownload noplaybackrate noremoteplayback");
+
+    const playVideo = () => {
+      if (!video.paused) return;
+      void video.play().catch(() => {
+        document.body.classList.add("hero-video-awaiting-gesture");
+      });
+    };
+
+    const playAfterGesture = () => {
+      document.body.classList.remove("hero-video-awaiting-gesture");
+      playVideo();
+    };
+
+    const frame = requestAnimationFrame(playVideo);
+    window.addEventListener("touchstart", playAfterGesture, { passive: true });
+    window.addEventListener("pointerdown", playAfterGesture, { passive: true });
+    document.addEventListener("visibilitychange", playVideo);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("touchstart", playAfterGesture);
+      window.removeEventListener("pointerdown", playAfterGesture);
+      document.removeEventListener("visibilitychange", playVideo);
+      document.body.classList.remove("hero-video-awaiting-gesture");
+    };
+  }, []);
+
+  return videoRef;
+}
+
 function Hero() {
+  const videoRef = useHeroVideoAutoplay();
+
   return (
     <section id="top" className="hero-section">
       <video
+        ref={videoRef}
         className="hero-video"
         src={CINEMATIC_HERO_VIDEO}
         muted
         playsInline
         autoPlay
         loop
+        controls={false}
+        disablePictureInPicture
+        controlsList="nodownload noplaybackrate noremoteplayback"
+        preload="auto"
+        aria-hidden="true"
       />
       <div className="bottom-blur-overlay" aria-hidden="true" />
       <div className="hero-content">
         <div className="hero-content-row">
-          <div className="hero-copy">
-            <h1 className="hero-title animate-blur-fade-up" style={{ animationDelay: "300ms" }}>
-              Welcome to ProfitLine, the portal to the future of your business
-            </h1>
+              <div className="hero-copy">
+                <h1 className="hero-title animate-blur-fade-up" style={{ animationDelay: "300ms" }}>
+                <span className="hero-title-intro">Welcome to</span>{" "}
+                <span className="hero-title-rest">ProfitLine, the portal to the future of your business</span>
+                </h1>
             <p className="hero-subcopy animate-blur-fade-up" style={{ animationDelay: "420ms" }}>
               AI implementation, revenue capture, and growth infrastructure built for operators who
               want the next decade working for them before competitors realized what changed.

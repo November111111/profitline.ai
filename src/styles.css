@@ -3017,3 +3017,335 @@ body {
   background: #064a54;
   animation: authorityGlowBreath 8s var(--ease) infinite alternate;
 }
+
+/* Restored logo checkpoint: clean portal mark and iOS video control suppression only. */
+.cinematic-nav .brand {
+  width: 74px;
+  overflow: visible;
+}
+
+.cinematic-nav .brand img {
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.hero-video {
+  pointer-events: none;
+}
+
+.hero-video::-webkit-media-controls,
+.hero-video::-webkit-media-controls-enclosure,
+.hero-video::-webkit-media-controls-panel,
+.hero-video::-webkit-media-controls-play-button,
+.hero-video::-webkit-media-controls-overlay-play-button,
+.hero-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@supports (-webkit-touch-callout: none) {
+  .hero-video {
+    -webkit-appearance: none;
+    user-select: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .cinematic-nav .brand {
+    width: 58px;
+    height: 58px;
+    min-height: 58px;
+  }
+
+  .cinematic-nav .brand img {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+/* Mobile-only fixes: remove iOS native hero play overlay and center the flower. Desktop is untouched. */
+@media (max-width: 767px) {
+  .hero-section::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(2, 17, 20, 0.02), rgba(2, 17, 20, 0.52) 72%, #021114 100%),
+      url("./assets/hero-mobile-still.jpg") center / cover no-repeat;
+  }
+
+  .hero-video {
+    display: none !important;
+  }
+
+  .hero-section .hero-copy {
+    width: 100%;
+    transform: translateY(-68px);
+  }
+
+  .hero-section .hero-title-intro {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-section .hero-title-rest {
+    display: inline;
+  }
+
+  .ai-section .feature-flower {
+    position: absolute !important;
+    top: 126px !important;
+    left: 50% !important;
+    right: auto !important;
+    width: min(460px, 102vw);
+    height: min(365px, 82vw);
+    margin: 0 !important;
+    opacity: 0.9;
+    transform: translateX(-50%) !important;
+    translate: 0 0 !important;
+  }
+
+  .ai-section .section-inner {
+    padding-top: 138px;
+  }
+
+  .ai-section .feature-copy {
+    position: relative;
+    z-index: 4;
+  }
+
+  .ai-section .feature-copy .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .ai-section .feature-flower span,
+  .ai-section .feature-flower i {
+    animation: none !important;
+  }
+
+  .ai-section .feature-flower span {
+    transform-origin: 50% 50% !important;
+  }
+
+  .ai-section .feature-flower span:nth-child(1) {
+    transform: translate(-50%, -50%) rotate(0deg) translateY(-44%) !important;
+  }
+
+  .ai-section .feature-flower span:nth-child(2) {
+    transform: translate(-50%, -50%) rotate(25.714deg) translateY(-44%) !important;
+  }
+
+  .ai-section .feature-flower span:nth-child(3) {
+    transform: translate(-50%, -50%) rotate(51.428deg) translateY(-44%) !important;
+  }
+
+  .ai-section .feature-flower span:nth-child(4) {
+    transform: translate(-50%, -50%) rotate(77.142deg) translateY(-44%) !important;
+  }
+
+  .ai-section .feature-flower span:nth-child(5) {
+    transform: translate(-50%, -50%) rotate(102.856deg) translateY(-44%) !important;
+  }
+
+  .ai-section .feature-flower span:nth-child(6) {
+    transform: translate(-50%, -50%) rotate(128.57deg) translateY(-44%) !important;
+  }
+
+  .ai-section .feature-flower span:nth-child(7) {
+    transform: translate(-50%, -50%) rotate(154.284deg) translateY(-44%) !important;
+  }
+
+  .ai-section .feature-flower span:nth-child(8) {
+    transform: translate(-50%, -50%) rotate(179.998deg) translateY(-44%) !important;
+  }
+
+  .ai-section .feature-flower span:nth-child(9) {
+    transform: translate(-50%, -50%) rotate(205.712deg) translateY(-44%) !important;
+  }
+
+  .ai-section .feature-flower span:nth-child(10) {
+    transform: translate(-50%, -50%) rotate(231.426deg) translateY(-44%) !important;
+  }
+
+  .ai-section .feature-flower span:nth-child(11) {
+    transform: translate(-50%, -50%) rotate(257.14deg) translateY(-44%) !important;
+  }
+
+  .ai-section .feature-flower span:nth-child(12) {
+    transform: translate(-50%, -50%) rotate(282.854deg) translateY(-44%) !important;
+  }
+
+  .ai-section .feature-flower span:nth-child(13) {
+    transform: translate(-50%, -50%) rotate(308.568deg) translateY(-44%) !important;
+  }
+
+  .ai-section .feature-flower span:nth-child(14) {
+    transform: translate(-50%, -50%) rotate(334.282deg) translateY(-44%) !important;
+  }
+}
+
+/* Final responsive navigation contract.
+   Desktop: persistent section-jump header.
+   Mobile: header scrolls away, hamburger holds the section links, top arrow stays fixed. */
+html {
+  scroll-behavior: smooth;
+}
+
+#top,
+#ai,
+#authority,
+#ads,
+#demo {
+  scroll-margin-top: 96px;
+}
+
+.cinematic-nav.site-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  transform: none !important;
+  z-index: 140 !important;
+}
+
+.cinematic-nav .brand {
+  width: auto !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  gap: 10px !important;
+  color: white;
+  text-transform: none !important;
+  overflow: visible !important;
+}
+
+.cinematic-nav .brand img {
+  width: 38px !important;
+  height: 38px !important;
+  object-fit: contain !important;
+}
+
+.brand-name {
+  display: inline-block;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: none;
+  text-shadow: 0 0 24px rgba(82, 217, 232, 0.28);
+}
+
+.cinematic-nav .desktop-nav {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.cinematic-nav .desktop-nav a {
+  min-height: 40px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  white-space: nowrap;
+  transition: background 240ms ease, color 240ms ease, transform 240ms ease;
+}
+
+.cinematic-nav .desktop-nav a:hover {
+  background: rgba(82, 217, 232, 0.12) !important;
+  color: white !important;
+  transform: translateY(-1px);
+}
+
+.menu-button {
+  display: none !important;
+}
+
+.scroll-top-button {
+  position: fixed;
+  left: 18px;
+  bottom: 104px;
+  z-index: 160;
+  display: none;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid rgba(82, 217, 232, 0.44);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(13, 174, 192, 0.92), rgba(82, 217, 232, 0.96));
+  color: #031014;
+  cursor: pointer;
+  box-shadow: 0 0 28px rgba(82, 217, 232, 0.48), 0 18px 48px rgba(0, 0, 0, 0.34);
+}
+
+@media (max-width: 1023px) {
+  .cinematic-nav.site-header {
+    display: flex !important;
+    justify-content: space-between !important;
+  }
+
+  .cinematic-nav .desktop-nav {
+    display: none !important;
+  }
+
+  .menu-button {
+    position: relative;
+    display: inline-grid !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #top,
+  #ai,
+  #authority,
+  #ads,
+  #demo {
+    scroll-margin-top: 20px;
+  }
+
+  .cinematic-nav.site-header {
+    position: absolute !important;
+    top: 0 !important;
+    padding: 16px 18px !important;
+  }
+
+  .cinematic-nav .brand {
+    height: 40px !important;
+    min-height: 40px !important;
+    gap: 8px !important;
+  }
+
+  .cinematic-nav .brand img {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .mobile-menu {
+    position: absolute !important;
+    top: 68px !important;
+    left: 18px !important;
+    right: 18px !important;
+    z-index: 150 !important;
+  }
+
+  .mobile-menu.open {
+    display: grid !important;
+  }
+
+  .scroll-top-button {
+    display: grid;
+  }
+}
